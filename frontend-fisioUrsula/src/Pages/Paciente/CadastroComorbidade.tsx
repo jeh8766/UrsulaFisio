@@ -7,14 +7,12 @@ import './CadastroComorbidade.css';
 type CadastroComorbidadeData = {
   nomeComorbidade: string;
   descricaoComorbidade: string;
-  codigoCIDComorbidade: string;
 };
 
 type Comorbidade = {
   id: number;
   nome: string;
   descricao: string | null;
-  codigoCID: string | null;
 };
 
 type RespostaCsrf = {
@@ -32,7 +30,6 @@ const API_CSRF_URL = `${API_URL}/csrf`;
 const initialForm: CadastroComorbidadeData = {
   nomeComorbidade: '',
   descricaoComorbidade: '',
-  codigoCIDComorbidade: '',
 };
 
 async function obterTokenCsrf(): Promise<RespostaCsrf> {
@@ -126,10 +123,6 @@ export default function CadastroComorbidade() {
     setSucesso(false);
   }
 
-  function formatarCID(valor: string): string {
-    return valor.toUpperCase().replace(/\s/g, '').slice(0, 6);
-  }
-
   // Busca as comorbidades no backend.
   // A consulta é refeita quando o usuário altera a pesquisa.
   useEffect(() => {
@@ -205,7 +198,6 @@ export default function CadastroComorbidade() {
 
     const nome = form.nomeComorbidade.trim();
     const descricao = form.descricaoComorbidade.trim();
-    const codigoCID = form.codigoCIDComorbidade.trim().toUpperCase();
 
     if (!nome) {
       setErro('Informe o nome da comorbidade.');
@@ -222,23 +214,12 @@ export default function CadastroComorbidade() {
       return;
     }
 
-    if (
-      codigoCID &&
-      !/^[A-Z]\d{2}(\.\d{1,2})?$/.test(codigoCID)
-    ) {
-      setErro(
-        'CID inválido. Utilize o formato do CID-10, como E11 ou M54.5.',
-      );
-      return;
-    }
-
     try {
       setSalvando(true);
 
       const dadosComorbidade = {
         nome,
         descricao: descricao || null,
-        codigoCID: codigoCID || null,
       };
 
       const csrf = await obterTokenCsrf();
@@ -374,34 +355,6 @@ export default function CadastroComorbidade() {
                 <small>
                   Campo opcional. Máximo de 150 caracteres.
                   {' '}{form.descricaoComorbidade.length}/150
-                </small>
-              </div>
-
-              <div className="comorbidade-form-field">
-                <label htmlFor="comorbidade-cid">
-                  Código CID-10
-                </label>
-
-                <input
-                  id="comorbidade-cid"
-                  name="comorbidadeCodigoCID"
-                  type="text"
-                  placeholder="Ex.: E11 ou M54.5"
-                  value={form.codigoCIDComorbidade}
-                  onChange={(e) =>
-                    atualizarCampo(
-                      'codigoCIDComorbidade',
-                      formatarCID(e.target.value),
-                    )
-                  }
-                  maxLength={6}
-                  autoComplete="off"
-                  disabled={salvando}
-                />
-
-                <small>
-                  Informe o código de classificação da doença,
-                  quando disponível.
                 </small>
               </div>
 
@@ -559,7 +512,6 @@ export default function CadastroComorbidade() {
                     <th>ID</th>
                     <th>Nome</th>
                     <th>Descrição</th>
-                    <th>Código CID-10</th>
                   </tr>
                 </thead>
 
@@ -582,18 +534,6 @@ export default function CadastroComorbidade() {
                         <span className="comorbidade-table-description">
                           {comorbidade.descricao || 'Não informada'}
                         </span>
-                      </td>
-
-                      <td>
-                        {comorbidade.codigoCID ? (
-                          <span className="comorbidade-cid-badge">
-                            {comorbidade.codigoCID}
-                          </span>
-                        ) : (
-                          <span className="comorbidade-no-cid">
-                            Não informado
-                          </span>
-                        )}
                       </td>
                     </tr>
                   ))}

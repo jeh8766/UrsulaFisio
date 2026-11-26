@@ -1,76 +1,560 @@
 
-.associate-comorbidity-page {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-  padding-bottom: 30px;
+/* =========================================================
+   1. ESTRUTURA GERAL
+   ========================================================= */
+
+.cadastro-comorbidade-page {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 8px 0 35px;
+  box-sizing: border-box;
 }
 
-.associate-back-button {
+.associacao-comorbidade-page {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  color: #34483a;
+  font-family: inherit;
+}
+
+.associacao-comorbidade-page *,
+.associacao-comorbidade-page *::before,
+.associacao-comorbidade-page *::after {
+  box-sizing: border-box;
+}
+
+/* =========================================================
+   2. CABEÇALHO E BOTÃO VOLTAR
+   ========================================================= */
+
+.associacao-header {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.associacao-voltar {
   align-self: flex-start;
-  border: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 0;
+  border: none;
   background: transparent;
-  color: #63816a;
+  color: #547c63;
   font-size: 13px;
   font-weight: 700;
   cursor: pointer;
+  transition: color 0.2s ease;
 }
 
-.associate-back-button:hover {
-  color: #3f6247;
+.associacao-voltar:hover {
+  color: #315d43;
 }
 
-.associate-patient-card,
-.associate-content-card {
-  background: #fff;
-  border: 1px solid #e9eee9;
-  border-radius: 16px;
-  box-shadow: 0 4px 18px rgba(42, 62, 45, 0.04);
-}
+/* =========================================================
+   3. CARTÃO DO PACIENTE
+   ========================================================= */
 
-.associate-patient-card {
+.associacao-paciente-card {
   display: flex;
   align-items: center;
   gap: 16px;
-  padding: 22px 25px;
-  background: #f7faf7;
+  width: 100%;
+  padding: 22px 24px;
+  border: 1px solid #dcebe0;
+  border-radius: 16px;
+  background: linear-gradient(120deg, #f4faf5, #ffffff);
+  box-shadow: 0 4px 18px rgba(42, 62, 45, 0.04);
 }
 
-.associate-patient-avatar {
+.associacao-paciente-avatar {
   width: 54px;
   height: 54px;
+  flex-shrink: 0;
   display: grid;
   place-items: center;
-  flex-shrink: 0;
   border-radius: 16px;
-  background: #e3eee3;
-  color: #52765a;
+  background: #dceee1;
+  color: #38664a;
   font-size: 17px;
   font-weight: 800;
 }
 
-.associate-patient-card span {
-  color: #829084;
-  font-size: 11px;
+.associacao-paciente-card > div:nth-child(2) {
+  flex: 1;
+  min-width: 0;
 }
 
-.associate-patient-card h2 {
-  margin: 4px 0;
-  color: #2c4030;
-  font-size: 18px;
+.associacao-paciente-card > div:nth-child(2) > span {
+  display: block;
+  color: #71907a;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1px;
 }
 
-.associate-patient-card p {
+.associacao-paciente-card h2 {
+  margin: 5px 0;
+  color: #263c2d;
+  font-size: 19px;
+  font-weight: 750;
+  overflow-wrap: anywhere;
+}
+
+.associacao-paciente-card p {
   margin: 0;
-  color: #89948b;
+  color: #718176;
   font-size: 12px;
 }
 
-.associate-content-card {
-  padding: 25px;
+.associacao-status {
+  flex-shrink: 0;
+  padding: 7px 12px;
+  border-radius: 30px;
+  background: #e4f4e8;
+  color: #34734a;
+  font-size: 11px;
+  font-weight: 800;
 }
 
-.associate-section-header {
+.associacao-status.inativo {
+  background: #fcebea;
+  color: #a64b45;
+}
+
+/* =========================================================
+   4. CARTÕES PRINCIPAIS
+   ========================================================= */
+
+.associacao-form-card,
+.associacao-vinculos-card {
+  width: 100%;
+  padding: 25px;
+  border: 1px solid #e5ece6;
+  border-radius: 16px;
+  background: #ffffff;
+  box-shadow: 0 4px 18px rgba(42, 62, 45, 0.04);
+}
+
+.comorbidade-form-heading,
+.comorbidade-catalog-title {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+.comorbidade-form-number {
+  width: 39px;
+  height: 39px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: #edf5ef;
+  color: #588064;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.comorbidade-form-heading h3,
+.comorbidade-catalog-title h3 {
+  margin: 0 0 5px;
+  color: #2e4434;
+  font-size: 17px;
+  font-weight: 750;
+}
+
+.comorbidade-form-heading p,
+.comorbidade-catalog-title p {
+  margin: 0;
+  color: #879187;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* =========================================================
+   5. MENSAGENS DE ERRO E SUCESSO
+   ========================================================= */
+
+.comorbidade-form-message {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 14px 17px;
+  border-radius: 11px;
+  font-size: 13px;
+  line-height: 1.5;
+  white-space: pre-line;
+}
+
+.comorbidade-form-message > span {
+  width: 23px;
+  height: 23px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.comorbidade-form-message.error {
+  border: 1px solid #f2d5d1;
+  background: #fff4f2;
+  color: #a44338;
+}
+
+.comorbidade-form-message.error > span {
+  background: #f8dfdc;
+  color: #a44338;
+}
+
+.comorbidade-form-message.success {
+  border: 1px solid #d6e9d9;
+  background: #f1f8f2;
+  color: #4d7654;
+}
+
+.comorbidade-form-message.success > span {
+  background: #dcefe0;
+  color: #4d7654;
+}
+
+/* =========================================================
+   6. PESQUISA DE COMORBIDADES
+   ========================================================= */
+
+.associacao-catalogo {
+  margin-top: 23px;
+}
+
+.associacao-catalogo > label {
+  display: block;
+  margin-bottom: 9px;
+  color: #34483a;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.comorbidade-search-container {
+  position: relative;
+  width: 100%;
+}
+
+.comorbidade-search-icon {
+  position: absolute;
+  top: 50%;
+  left: 15px;
+  transform: translateY(-50%);
+  color: #8b9a8e;
+  font-size: 23px;
+  pointer-events: none;
+}
+
+.comorbidade-search-container input {
+  width: 100%;
+  height: 46px;
+  padding: 0 15px 0 43px;
+  border: 1px solid #dfe8e0;
+  border-radius: 10px;
+  outline: none;
+  background: #ffffff;
+  color: #34483a;
+  font-family: inherit;
+  font-size: 13px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.comorbidade-search-container input::placeholder {
+  color: #a1aaa3;
+}
+
+.comorbidade-search-container input:focus {
+  border-color: #7ca887;
+  box-shadow: 0 0 0 3px rgba(103, 151, 113, 0.12);
+}
+
+/* =========================================================
+   7. OPÇÕES DE COMORBIDADES
+   ========================================================= */
+
+.associacao-opcoes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 11px;
+  margin-top: 15px;
+}
+
+.associacao-opcao {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
+  min-height: 70px;
+  padding: 13px 14px;
+  border: 1px solid #e1eae3;
+  border-radius: 12px;
+  background: #ffffff;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color 0.2s ease,
+    background 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.associacao-opcao:hover {
+  border-color: #8db69a;
+  background: #f8fcf8;
+  transform: translateY(-1px);
+}
+
+.associacao-opcao.selecionada {
+  border-color: #5e9b70;
+  background: #eef7f0;
+  box-shadow: 0 0 0 2px rgba(94, 155, 112, 0.08);
+}
+
+.associacao-opcao-check {
+  width: 29px;
+  height: 29px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border: 1px solid #dce7dd;
+  border-radius: 9px;
+  background: #edf3ee;
+  color: #52765d;
+  font-size: 16px;
+  font-weight: 800;
+  transition: all 0.2s ease;
+}
+
+.associacao-opcao.selecionada .associacao-opcao-check {
+  border-color: #5b946a;
+  background: #5b946a;
+  color: #ffffff;
+}
+
+.associacao-opcao-info {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.associacao-opcao-info strong {
+  color: #304438;
+  font-size: 13px;
+  font-weight: 750;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.associacao-opcao-info small {
+  display: -webkit-box;
+  overflow: hidden;
+  color: #839087;
+  font-size: 11px;
+  line-height: 1.4;
+  -webkit-box-orient: vertical;
+}
+
+.associacao-vazio {
+  grid-column: 1 / -1;
+  padding: 25px 18px;
+  border: 1px dashed #d8e4da;
+  border-radius: 12px;
+  background: #fafcfa;
+  color: #7b8c80;
+  font-size: 13px;
+  line-height: 1.6;
+  text-align: center;
+}
+
+/* =========================================================
+   8. COMORBIDADE SELECIONADA
+   ========================================================= */
+
+.associacao-selecionada {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 18px;
+  padding: 16px 18px;
+  border: 1px solid #d6e9da;
+  border-radius: 12px;
+  background: #f2f8f3;
+}
+
+.associacao-selecionada span {
+  color: #71907a;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+}
+
+.associacao-selecionada strong {
+  color: #315c3d;
+  font-size: 15px;
+  font-weight: 750;
+}
+
+.associacao-selecionada p {
+  margin: 0;
+  color: #728176;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* =========================================================
+   9. CAMPOS DO DIAGNÓSTICO
+   ========================================================= */
+
+.associacao-campos {
+  display: grid;
+  grid-template-columns: minmax(190px, 0.7fr) minmax(0, 1.3fr);
+  gap: 18px;
+  margin-top: 23px;
+}
+
+.comorbidade-form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.comorbidade-form-field label {
+  color: #34483a;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.comorbidade-form-field label span {
+  color: #c45b50;
+}
+
+.comorbidade-form-field input,
+.comorbidade-form-field textarea {
+  width: 100%;
+  min-width: 0;
+  padding: 12px 13px;
+  border: 1px solid #dfe8e0;
+  border-radius: 10px;
+  outline: none;
+  background: #ffffff;
+  color: #34483a;
+  font-family: inherit;
+  font-size: 13px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.comorbidade-form-field input {
+  min-height: 44px;
+}
+
+.comorbidade-form-field textarea {
+  min-height: 95px;
+  resize: vertical;
+  line-height: 1.5;
+}
+
+.comorbidade-form-field input:focus,
+.comorbidade-form-field textarea:focus {
+  border-color: #7ca887;
+  box-shadow: 0 0 0 3px rgba(103, 151, 113, 0.12);
+}
+
+.comorbidade-form-field input::placeholder,
+.comorbidade-form-field textarea::placeholder {
+  color: #a1aaa3;
+}
+
+.comorbidade-form-field small {
+  align-self: flex-end;
+  color: #929d94;
+  font-size: 10px;
+}
+
+.associacao-aviso {
+  margin: 13px 0 0;
+  color: #a45a45;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* =========================================================
+   10. BOTÕES DO FORMULÁRIO
+   ========================================================= */
+
+.comorbidade-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 11px;
+  margin-top: 23px;
+  padding-top: 20px;
+  border-top: 1px solid #edf0ed;
+}
+
+.comorbidade-form-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 43px;
+  padding: 0 20px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 750;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s, transform 0.2s;
+}
+
+.comorbidade-form-button:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.comorbidade-form-button.primary {
+  background: #63866a;
+  color: #ffffff;
+}
+
+.comorbidade-form-button.primary:hover:not(:disabled) {
+  background: #52745a;
+}
+
+.comorbidade-form-button.secondary {
+  border-color: #dfe8e0;
+  background: #ffffff;
+  color: #647568;
+}
+
+.comorbidade-form-button.secondary:hover:not(:disabled) {
+  border-color: #b9cdbd;
+  background: #f7faf7;
+}
+
+.comorbidade-form-button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* =========================================================
+   11. CABEÇALHO DAS COMORBIDADES ASSOCIADAS
+   ========================================================= */
+
+.comorbidade-catalog-heading {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -78,221 +562,346 @@
   margin-bottom: 20px;
 }
 
-.associate-section-header h2 {
-  margin: 0 0 6px;
-  color: #2c4030;
-  font-size: 18px;
-}
-
-.associate-section-header p {
-  margin: 0;
-  color: #879187;
-  font-size: 12px;
-}
-
-.associate-count {
+.comorbidade-catalog-count {
   flex-shrink: 0;
-  padding: 7px 11px;
+  padding: 7px 12px;
   border-radius: 20px;
   background: #edf4ed;
   color: #5c7a61;
   font-size: 11px;
-  font-weight: 700;
+  font-weight: 750;
 }
 
-.associate-list {
+/* =========================================================
+   12. LISTA DE COMORBIDADES ASSOCIADAS
+   ========================================================= */
+
+.associacao-vinculos-lista {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 11px;
+  margin-top: 18px;
 }
 
-.associate-item {
+.associacao-vinculo-item {
   display: flex;
   align-items: center;
   gap: 14px;
+  width: 100%;
+  min-width: 0;
   padding: 16px;
-  border: 1px solid #e8eee8;
-  border-radius: 12px;
-  cursor: pointer;
-  transition: 0.2s ease;
+  border: 1px solid #e5ece6;
+  border-radius: 13px;
+  background: #ffffff;
+  transition: border-color 0.2s, background 0.2s;
 }
 
-.associate-item:hover {
-  border-color: #b8cdbb;
-  background: #fafcfa;
+.associacao-vinculo-item:hover {
+  border-color: #d1e1d4;
+  background: #fcfefc;
 }
 
-.associate-item.selected {
-  border-color: #83a58a;
-  background: #f2f7f2;
-}
-
-.associate-item.already-associated {
-  background: #f8faf8;
-  cursor: not-allowed;
-  opacity: 0.78;
-}
-
-.associate-item input {
-  position: absolute;
-  opacity: 0;
-  pointer-events: none;
-}
-
-.associate-checkbox {
-  width: 21px;
-  height: 21px;
+.associacao-vinculo-icone {
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
   display: grid;
   place-items: center;
-  flex-shrink: 0;
-  border: 1.5px solid #cbd7cc;
-  border-radius: 6px;
-  color: white;
-  font-size: 13px;
-  font-weight: 800;
+  border-radius: 12px;
+  background: #edf5ef;
+  color: #548062;
+  font-size: 20px;
 }
 
-.associate-item.selected .associate-checkbox,
-.associate-item.already-associated .associate-checkbox {
-  border-color: #66896d;
-  background: #66896d;
-}
-
-.associate-item-info {
+.associacao-vinculo-info {
   display: flex;
   flex: 1;
   flex-direction: column;
-  gap: 4px;
+  gap: 5px;
   min-width: 0;
 }
 
-.associate-item-info strong {
-  color: #35483a;
-  font-size: 13px;
+.associacao-vinculo-info strong {
+  color: #304438;
+  font-size: 14px;
+  font-weight: 750;
+  overflow-wrap: anywhere;
 }
 
-.associate-item-info small {
-  color: #8a958b;
+.associacao-vinculo-info span {
+  color: #849087;
   font-size: 11px;
 }
 
-.associate-item-info .associate-cid {
-  color: #66836b;
-  font-weight: 700;
+.associacao-vinculo-info p {
+  margin: 3px 0 0;
+  color: #64756a;
+  font-size: 12px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
 }
 
-.associate-tag {
-  padding: 6px 9px;
+.associacao-vinculo-status {
+  flex-shrink: 0;
+  padding: 6px 10px;
   border-radius: 20px;
-  background: #eaf1e9;
-  color: #5b785f;
+  background: #e4f4e8;
+  color: #34734a;
   font-size: 10px;
-  font-weight: 700;
-  white-space: nowrap;
+  font-weight: 800;
 }
 
-.associate-actions {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 15px;
-  margin-top: 22px;
-  padding-top: 20px;
-  border-top: 1px solid #edf0ed;
-}
+/* =========================================================
+   13. BOTÃO DESASSOCIAR
+   ========================================================= */
 
-.associate-actions > span {
-  color: #7d8b7f;
-  font-size: 12px;
-}
-
-.associate-submit-button,
-.associate-empty button {
-  min-height: 43px;
-  padding: 0 20px;
-  border: 0;
-  border-radius: 10px;
-  background: #63866a;
-  color: white;
-  font-size: 12px;
+.associacao-remover {
+  flex-shrink: 0;
+  padding: 9px 13px;
+  border: 1px solid #efd8d5;
+  border-radius: 9px;
+  background: #fff8f7;
+  color: #a34e47;
+  font-family: inherit;
+  font-size: 11px;
   font-weight: 750;
   cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
 }
 
-.associate-submit-button:hover:not(:disabled),
-.associate-empty button:hover {
-  background: #52745a;
+.associacao-remover:hover:not(:disabled) {
+  border-color: #e8c2bd;
+  background: #fcebea;
 }
 
-.associate-submit-button:disabled {
-  background: #c4d0c5;
+.associacao-remover:disabled {
+  opacity: 0.55;
   cursor: not-allowed;
 }
 
-.associate-empty {
-  padding: 35px 20px;
+/* =========================================================
+   14. ESTADO VAZIO
+   ========================================================= */
+
+.comorbidade-catalog-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 38px 20px;
+  border: 1px dashed #dce7dd;
+  border-radius: 13px;
+  background: #fafcfa;
   text-align: center;
 }
 
-.associate-empty h3 {
-  color: #405343;
-  font-size: 15px;
+.comorbidade-catalog-empty > span {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 12px;
+  border-radius: 15px;
+  background: #edf5ef;
+  color: #64876c;
+  font-size: 24px;
 }
 
-.associate-empty p {
-  margin-bottom: 18px;
+.comorbidade-catalog-empty h4 {
+  margin: 0 0 7px;
+  color: #405343;
+  font-size: 14px;
+  font-weight: 750;
+}
+
+.comorbidade-catalog-empty p {
+  max-width: 380px;
+  margin: 0;
   color: #89948b;
   font-size: 12px;
+  line-height: 1.6;
 }
 
-.associate-feedback,
-.associate-message {
-  padding: 15px 18px;
-  border-radius: 10px;
+/* =========================================================
+   15. CARREGAMENTO
+   ========================================================= */
+
+.associacao-estado {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+  min-height: 220px;
+  padding: 35px 20px;
+  color: #78877c;
   font-size: 13px;
-  white-space: pre-line;
+  text-align: center;
 }
 
-.associate-feedback {
-  background: #f2f6f2;
-  color: #607064;
+.associacao-estado p {
+  margin: 0;
 }
 
-.associate-message.error {
-  background: #fff0ee;
-  color: #a44338;
+.comorbidade-loading-spinner {
+  width: 31px;
+  height: 31px;
+  border: 3px solid #e3ece4;
+  border-top-color: #63866a;
+  border-radius: 50%;
+  animation: associacao-girar 0.8s linear infinite;
 }
 
-.associate-message.success {
-  background: #edf7ee;
-  color: #4d7654;
+@keyframes associacao-girar {
+  to {
+    transform: rotate(360deg);
+  }
 }
+
+/* =========================================================
+   16. RESPONSIVIDADE - TABLETS
+   ========================================================= */
+
+@media (max-width: 850px) {
+  .associacao-form-card,
+  .associacao-vinculos-card {
+    padding: 21px;
+  }
+
+  .associacao-opcoes {
+    grid-template-columns: 1fr;
+  }
+
+  .associacao-campos {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* =========================================================
+   17. RESPONSIVIDADE - CELULARES
+   ========================================================= */
 
 @media (max-width: 600px) {
-  .associate-content-card {
-    padding: 18px;
+  .cadastro-comorbidade-page {
+    padding: 5px 0 25px;
   }
 
-  .associate-section-header {
+  .associacao-comorbidade-page {
+    gap: 16px;
+  }
+
+  .associacao-paciente-card {
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 17px;
+  }
+
+  .associacao-paciente-avatar {
+    width: 47px;
+    height: 47px;
+    border-radius: 13px;
+    font-size: 15px;
+  }
+
+  .associacao-paciente-card h2 {
+    font-size: 16px;
+  }
+
+  .associacao-status {
+    margin-left: auto;
+  }
+
+  .associacao-form-card,
+  .associacao-vinculos-card {
+    padding: 18px 15px;
+    border-radius: 13px;
+  }
+
+  .comorbidade-form-heading,
+  .comorbidade-catalog-title {
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .comorbidade-form-number {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+  }
+
+  .comorbidade-form-heading h3,
+  .comorbidade-catalog-title h3 {
+    font-size: 15px;
+  }
+
+  .comorbidade-form-heading p,
+  .comorbidade-catalog-title p {
+    font-size: 11px;
+  }
+
+  .associacao-catalogo {
+    margin-top: 18px;
+  }
+
+  .associacao-opcao {
+    min-height: 65px;
+    padding: 11px;
+  }
+
+  .associacao-campos {
+    gap: 15px;
+  }
+
+  .comorbidade-form-actions {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+
+  .comorbidade-form-button {
+    width: 100%;
+    min-height: 45px;
+  }
+
+  .comorbidade-catalog-heading {
     align-items: flex-start;
     flex-direction: column;
   }
 
-  .associate-item {
+  .associacao-vinculo-item {
     align-items: flex-start;
     flex-wrap: wrap;
+    gap: 11px;
+    padding: 13px;
   }
 
-  .associate-tag {
-    margin-left: 35px;
+  .associacao-vinculo-info {
+    flex-basis: calc(100% - 55px);
   }
 
-  .associate-actions {
-    align-items: stretch;
-    flex-direction: column;
+  .associacao-vinculo-status {
+    margin-left: 53px;
   }
 
-  .associate-submit-button {
-    width: 100%;
+  .associacao-remover {
+    margin-left: auto;
+  }
+}
+
+/* =========================================================
+   18. ACESSIBILIDADE E ESTADOS DE FOCO
+   ========================================================= */
+
+.associacao-comorbidade-page button:focus-visible,
+.associacao-comorbidade-page input:focus-visible,
+.associacao-comorbidade-page textarea:focus-visible {
+  outline: 3px solid rgba(99, 134, 106, 0.2);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .associacao-comorbidade-page *,
+  .associacao-comorbidade-page *::before,
+  .associacao-comorbidade-page *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
   }
 }
