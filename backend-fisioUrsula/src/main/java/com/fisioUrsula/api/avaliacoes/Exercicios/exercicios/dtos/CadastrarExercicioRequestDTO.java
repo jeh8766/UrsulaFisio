@@ -4,7 +4,6 @@ import com.fisioUrsula.api.shared.enums.TipoExercicio;
 
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
-import jakarta.validation.constraints.Size;
 
 public record CadastrarExercicioRequestDTO(
         @NotBlank(message = "O nome é obrigatório") String nome,

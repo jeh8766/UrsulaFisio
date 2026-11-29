@@ -2,22 +2,20 @@ package com.fisioUrsula.api.avaliacoes.diagnosticoAvaliacao;
 
 import java.util.List;
 
-import com.fisioUrsula.api.avaliacoes.diagnosticoAvaliacao.dto.DetalharDiagnosticoAvaliacaoResponseDTO;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.CrossOrigin;
-import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.fisioUrsula.api.avaliacoes.diagnosticoAvaliacao.dto.AtribuirDiagnosticoAvaliacaoRequestDTO;
 import com.fisioUrsula.api.avaliacoes.diagnosticoAvaliacao.dto.AtualizarDiagnosticoAvaliacaoRequestDTO;
+import com.fisioUrsula.api.avaliacoes.diagnosticoAvaliacao.dto.DetalharDiagnosticoAvaliacaoResponseDTO;
 import com.fisioUrsula.api.avaliacoes.diagnosticoAvaliacao.dto.ListarDiagnosticosAvaliacaoResponseDTO;
 
 import jakarta.validation.Valid;

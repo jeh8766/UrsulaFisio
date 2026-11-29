@@ -1,31 +1,35 @@
 
 package com.fisioUrsula.api.atendimentos.atendimento;
 
-import com.fisioUrsula.api.atendimentos.atendimento.dtos.*;
-import com.fisioUrsula.api.atendimentos.sinaisVitais.SinaisVitaisRepository;
+import java.time.LocalDate;
+import java.util.List;
+
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
 import com.fisioUrsula.api.agendamentos.Agendamento;
 import com.fisioUrsula.api.agendamentos.AgendamentoRepository;
+import com.fisioUrsula.api.atendimentos.atendimento.dtos.AtualizarAtendimentoRequestDTO;
+import com.fisioUrsula.api.atendimentos.atendimento.dtos.ConcluirAtendimentoRequestDTO;
+import com.fisioUrsula.api.atendimentos.atendimento.dtos.CriarAtendimentoRequestDTO;
+import com.fisioUrsula.api.atendimentos.atendimento.dtos.CriarAtendimentoResponseDTO;
+import com.fisioUrsula.api.atendimentos.atendimento.dtos.DetalharAtendimentoResponseDTO;
+import com.fisioUrsula.api.atendimentos.atendimento.dtos.ListarAtendimentosResponseDTO;
 import com.fisioUrsula.api.avaliacoes.Exercicios.AtendimentoExercicio.AtendimentoExercicioService;
 import com.fisioUrsula.api.shared.enums.StatusAgendamento;
 import com.fisioUrsula.api.shared.enums.StatusAtendimento;
 import com.fisioUrsula.api.shared.enums.StatusPagamento;
 import com.fisioUrsula.api.shared.enums.TipoAgendamento;
-import com.fisioUrsula.api.shared.exceptions.RegistroNaoEncontradoException;
 import com.fisioUrsula.api.shared.exceptions.RegistroDuplicadoException;
+import com.fisioUrsula.api.shared.exceptions.RegistroNaoEncontradoException;
 
 import lombok.RequiredArgsConstructor;
-import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
-
-import java.time.LocalDate;
-import java.util.List;
 
 @Service
 @RequiredArgsConstructor
 public class AtendimentoService {
 
     private final AtendimentoRepository atendimentoRepository;
-    private final SinaisVitaisRepository sinaisVitaisRepository;
     private final AgendamentoRepository agendamentoRepository;
     private final AtendimentoExercicioService atendimentoExercicioService;
 

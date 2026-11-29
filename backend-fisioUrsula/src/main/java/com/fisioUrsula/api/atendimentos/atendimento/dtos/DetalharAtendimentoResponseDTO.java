@@ -1,13 +1,12 @@
 package com.fisioUrsula.api.atendimentos.atendimento.dtos;
 
-import com.fisioUrsula.api.atendimentos.atendimento.Atendimento;
-import com.fisioUrsula.api.shared.enums.StatusAgendamento;
-import com.fisioUrsula.api.shared.enums.StatusAtendimento;
-import com.fisioUrsula.api.shared.enums.StatusPagamento;
-
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.LocalTime;
+
+import com.fisioUrsula.api.atendimentos.atendimento.Atendimento;
+import com.fisioUrsula.api.shared.enums.StatusAtendimento;
+import com.fisioUrsula.api.shared.enums.StatusPagamento;
 
 public record DetalharAtendimentoResponseDTO(
         Long id,

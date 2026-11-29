@@ -2,8 +2,6 @@ package com.fisioUrsula.api.avaliacoes.avaliacao.dto;
 
 import java.math.BigDecimal;
 
-import com.fisioUrsula.api.shared.enums.StatusPagamento;
-
 import jakarta.validation.constraints.DecimalMin;
 import jakarta.validation.constraints.Size;
 

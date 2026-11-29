@@ -20,94 +20,91 @@ import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 @Configuration
 public class SecurityConfig {
 
-    @Value("${app.security.google.allowed-email}")
-    private List<String> emailsAutorizados;
+        @Value("${app.security.google.allowed-email}")
+        private List<String> emailsAutorizados;
 
-    @Bean
-    public SecurityFilterChain securityFilterChain(HttpSecurity http, OidcUserService oidcUserService)
-            throws Exception {
-        HttpSessionCsrfTokenRepository repositorioCsrf = new HttpSessionCsrfTokenRepository();
+        @Bean
+        public SecurityFilterChain securityFilterChain(HttpSecurity http, OidcUserService oidcUserService)
+                        throws Exception {
+                HttpSessionCsrfTokenRepository repositorioCsrf = new HttpSessionCsrfTokenRepository();
 
-        repositorioCsrf.setHeaderName("X-CSRF-TOKEN");
+                repositorioCsrf.setHeaderName("X-CSRF-TOKEN");
 
-        http.csrf(csrf -> csrf
-                        .csrfTokenRepository(repositorioCsrf)
-                        .csrfTokenRequestHandler(
-                                new CsrfTokenRequestAttributeHandler()))
-                .cors(cors -> cors
-                        .configurationSource(corsConfigurationSource()))
-                .authorizeHttpRequests(auth -> auth
-                        .anyRequest().permitAll())
-                .oauth2Login(oauth2 -> oauth2.userInfoEndpoint(userInfo -> userInfo
-                                .oidcUserService(oidcUserService))
-                        .defaultSuccessUrl("http://localhost:5173/dashboard", true))
-                .logout(logout -> logout
-                        .logoutUrl("/logout")
-                        .invalidateHttpSession(true)
-                        .clearAuthentication(true)
-                        .deleteCookies("JSESSIONID")
-                        .logoutSuccessHandler((request, response, authentication) -> response.setStatus(
-                                jakarta.servlet.http.HttpServletResponse.SC_NO_CONTENT)));
+                http.csrf(csrf -> csrf
+                                .csrfTokenRepository(repositorioCsrf)
+                                .csrfTokenRequestHandler(
+                                                new CsrfTokenRequestAttributeHandler()))
+                                .cors(cors -> cors
+                                                .configurationSource(corsConfigurationSource()))
+                                .authorizeHttpRequests(auth -> auth
+                                                .anyRequest().authenticated())
+                                .oauth2Login(oauth2 -> oauth2.userInfoEndpoint(userInfo -> userInfo
+                                                .oidcUserService(oidcUserService))
+                                                .defaultSuccessUrl("http://localhost:5173/dashboard", true))
+                                .logout(logout -> logout
+                                                .logoutUrl("/logout")
+                                                .invalidateHttpSession(true)
+                                                .clearAuthentication(true)
+                                                .deleteCookies("JSESSIONID")
+                                                .logoutSuccessHandler((request, response, authentication) -> response
+                                                                .setStatus(
+                                                                                jakarta.servlet.http.HttpServletResponse.SC_NO_CONTENT)));
 
-        return http.build();
-    }
+                return http.build();
+        }
 
-    @Bean
-    public CorsConfigurationSource corsConfigurationSource() {
+        @Bean
+        public CorsConfigurationSource corsConfigurationSource() {
 
-        CorsConfiguration configuracao = new CorsConfiguration();
+                CorsConfiguration configuracao = new CorsConfiguration();
 
-        configuracao.setAllowedOrigins(
-                List.of("http://localhost:5173")
-        );
+                configuracao.setAllowedOrigins(
+                                List.of("http://localhost:5173"));
 
-        configuracao.setAllowedMethods(
-                List.of("GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS")
-        );
+                configuracao.setAllowedMethods(
+                                List.of("GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"));
 
-        configuracao.setAllowedHeaders(
-                List.of("Content-Type", "X-CSRF-TOKEN")
-        );
+                configuracao.setAllowedHeaders(
+                                List.of("Content-Type", "X-CSRF-TOKEN"));
 
-        configuracao.setAllowCredentials(true);
+                configuracao.setAllowCredentials(true);
 
-        UrlBasedCorsConfigurationSource origem =
-                new UrlBasedCorsConfigurationSource();
+                UrlBasedCorsConfigurationSource origem = new UrlBasedCorsConfigurationSource();
 
-        origem.registerCorsConfiguration("/**", configuracao);
+                origem.registerCorsConfiguration("/**", configuracao);
 
-        return origem;
-    }
+                return origem;
+        }
 
-    @Bean
-    public OidcUserService oidcUserService() {
+        @Bean
+        public OidcUserService oidcUserService() {
 
-        OidcUserService servicoPadrao = new OidcUserService();
+                OidcUserService servicoPadrao = new OidcUserService();
 
-        return new OidcUserService() {
-            @Override
-            public OidcUser loadUser(
-                    org.springframework.security.oauth2.client.oidc.userinfo.OidcUserRequest requisicao) {
+                return new OidcUserService() {
+                        @Override
+                        public OidcUser loadUser(
+                                        org.springframework.security.oauth2.client.oidc.userinfo.OidcUserRequest requisicao) {
 
-                OidcUser usuario = servicoPadrao.loadUser(requisicao);
+                                OidcUser usuario = servicoPadrao.loadUser(requisicao);
 
-                String email = usuario.getClaimAsString("email");
-                Boolean emailVerificado = usuario.getClaimAsBoolean("email_verified");
+                                String email = usuario.getClaimAsString("email");
+                                Boolean emailVerificado = usuario.getClaimAsBoolean("email_verified");
 
-                boolean emailCorreto = email != null && emailsAutorizados.stream()
-                        .map(e -> e.trim())
-                        .anyMatch(e -> email.equalsIgnoreCase(e));
+                                boolean emailCorreto = email != null && emailsAutorizados.stream()
+                                                .map(e -> e.trim())
+                                                .anyMatch(e -> email.equalsIgnoreCase(e));
 
-                if (!emailCorreto || !Boolean.TRUE.equals(emailVerificado)) {
-                    throw new OAuth2AuthenticationException(
-                            new OAuth2Error(
-                                    "access_denied",
-                                    "Conta Google não autorizada.",
-                                    null));
-                }
+                                if (!emailCorreto || !Boolean.TRUE.equals(emailVerificado)) {
+                                        throw new OAuth2AuthenticationException(
+                                                        new OAuth2Error(
+                                                                        "access_denied",
+                                                                        "Conta Google não autorizada.",
+                                                                        null));
+                                }
 
-                return usuario;
-            }
-        };
-    }
+                                return usuario;
+                        }
+                };
+        }
 }

@@ -5,19 +5,20 @@ import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.List;
 
-import com.fisioUrsula.api.financeiro.despesas.dtos.RecebimentoResponseDTO;
-import com.fisioUrsula.api.financeiro.despesas.dtos.ResumoFinanceiroResponseDTO;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
 import com.fisioUrsula.api.atendimentos.atendimento.Atendimento;
 import com.fisioUrsula.api.atendimentos.atendimento.AtendimentoRepository;
 import com.fisioUrsula.api.avaliacoes.avaliacao.Avaliacao;
 import com.fisioUrsula.api.avaliacoes.avaliacao.AvaliacaoRepository;
+import com.fisioUrsula.api.financeiro.despesas.dtos.RecebimentoResponseDTO;
+import com.fisioUrsula.api.financeiro.despesas.dtos.ResumoFinanceiroResponseDTO;
 import com.fisioUrsula.api.shared.enums.StatusAgendamento;
 import com.fisioUrsula.api.shared.enums.StatusAtendimento;
 import com.fisioUrsula.api.shared.enums.StatusPagamento;
 
 import lombok.RequiredArgsConstructor;
-import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 
 @Service
 @RequiredArgsConstructor
