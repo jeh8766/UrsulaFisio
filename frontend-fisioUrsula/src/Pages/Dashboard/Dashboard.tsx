@@ -1,37 +1,33 @@
-
-import { NavLink } from 'react-router-dom';
-import { useCallback, useEffect, useMemo, useState } from 'react';
-import type { ReactNode } from 'react';
-import './Dashboard.css';
+import ModuleLayout from "../ModuleLayout/ModuleLayout";
+import { NavLink } from "react-router-dom";
+import { useCallback, useEffect, useMemo, useState } from "react";
+import type { ReactNode } from "react";
+import "./Dashboard.css";
 
 const API_BASE = (
-  import.meta.env.VITE_API_URL || 'http://localhost:8080'
-).replace(/\/$/, '');
+  import.meta.env.VITE_API_URL || "http://localhost:8080"
+).replace(/\/$/, "");
 
 type IconName =
-  | 'grid'
-  | 'users'
-  | 'calendar'
-  | 'clipboard'
-  | 'wallet'
-  | 'settings'
-  | 'search'
-  | 'bell'
-  | 'arrow'
-  | 'clock'
-  | 'check'
-  | 'plus'
-  | 'more'
-  | 'trend'
-  | 'activity';
+  | "grid"
+  | "users"
+  | "calendar"
+  | "clipboard"
+  | "wallet"
+  | "settings"
+  | "search"
+  | "bell"
+  | "arrow"
+  | "clock"
+  | "check"
+  | "plus"
+  | "more"
+  | "trend"
+  | "activity";
 
-type TipoAgendamento = 'AVALIACAO' | 'ATENDIMENTO';
+type TipoAgendamento = "AVALIACAO" | "ATENDIMENTO";
 
-type StatusAgendamento =
-  | 'CANCELADO'
-  | 'CONFIRMADO'
-  | 'PENDENTE'
-  | 'CONCLUIDO';
+type StatusAgendamento = "CANCELADO" | "CONFIRMADO" | "PENDENTE" | "CONCLUIDO";
 
 type AgendamentoApi = {
   id: number;
@@ -91,23 +87,17 @@ type DaySummary = {
   value: number;
 };
 
-function Icon({
-  name,
-  size = 20,
-}: {
-  name: IconName;
-  size?: number;
-}) {
+function Icon({ name, size = 20 }: { name: IconName; size?: number }) {
   const common = {
     width: size,
     height: size,
-    viewBox: '0 0 24 24',
-    fill: 'none',
-    stroke: 'currentColor',
+    viewBox: "0 0 24 24",
+    fill: "none",
+    stroke: "currentColor",
     strokeWidth: 1.8,
-    strokeLinecap: 'round' as const,
-    strokeLinejoin: 'round' as const,
-    'aria-hidden': true as const,
+    strokeLinecap: "round" as const,
+    strokeLinejoin: "round" as const,
+    "aria-hidden": true as const,
   };
 
   const paths: Record<IconName, ReactNode> = {
@@ -202,27 +192,27 @@ function Icon({
 }
 
 const navigation = [
-  { label: 'Visão geral', to: '/dashboard', icon: 'grid' as const },
-  { label: 'Paciente', to: '/paciente', icon: 'users' as const },
-  { label: 'Agenda', to: '/agenda', icon: 'calendar' as const },
-  { label: 'Prontuários', to: '/prontuarios', icon: 'clipboard' as const },
-  { label: 'Financeiro', to: '/financeiro', icon: 'wallet' as const },
+  { label: "Visão geral", to: "/dashboard", icon: "grid" as const },
+  { label: "Paciente", to: "/paciente", icon: "users" as const },
+  { label: "Agenda", to: "/agenda", icon: "calendar" as const },
+  { label: "Prontuários", to: "/prontuarios", icon: "clipboard" as const },
+  { label: "Financeiro", to: "/financeiro", icon: "wallet" as const },
 ];
 
 function initials(name: string) {
   return name
-    .split(' ')
+    .split(" ")
     .filter(Boolean)
     .map((part) => part[0])
     .slice(0, 2)
-    .join('')
+    .join("")
     .toUpperCase();
 }
 
 function formatDateLocal(date: Date): string {
   const year = date.getFullYear();
-  const month = String(date.getMonth() + 1).padStart(2, '0');
-  const day = String(date.getDate()).padStart(2, '0');
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
 
   return `${year}-${month}-${day}`;
 }
@@ -245,51 +235,47 @@ function getSunday(date: Date): Date {
 }
 
 function getMonthStart(date: Date): string {
-  return formatDateLocal(
-    new Date(date.getFullYear(), date.getMonth(), 1)
-  );
+  return formatDateLocal(new Date(date.getFullYear(), date.getMonth(), 1));
 }
 
 function getMonthEnd(date: Date): string {
-  return formatDateLocal(
-    new Date(date.getFullYear(), date.getMonth() + 1, 0)
-  );
+  return formatDateLocal(new Date(date.getFullYear(), date.getMonth() + 1, 0));
 }
 
 function formatCurrency(value: number | string | null | undefined): string {
   const numericValue = Number(value ?? 0);
 
-  return numericValue.toLocaleString('pt-BR', {
-    style: 'currency',
-    currency: 'BRL',
+  return numericValue.toLocaleString("pt-BR", {
+    style: "currency",
+    currency: "BRL",
   });
 }
 
 function formatTime(time: string): string {
-  return time?.slice(0, 5) || '--:--';
+  return time?.slice(0, 5) || "--:--";
 }
 
 function formatAppointmentType(type: TipoAgendamento): string {
-  return type === 'AVALIACAO' ? 'Avaliação' : 'Atendimento';
+  return type === "AVALIACAO" ? "Avaliação" : "Atendimento";
 }
 
 function formatAppointmentStatus(status: StatusAgendamento): string {
   switch (status) {
-    case 'CONFIRMADO':
-      return 'Confirmado';
-    case 'PENDENTE':
-      return 'Pendente';
-    case 'CONCLUIDO':
-      return 'Concluído';
-    case 'CANCELADO':
-      return 'Cancelado';
+    case "CONFIRMADO":
+      return "Confirmado";
+    case "PENDENTE":
+      return "Pendente";
+    case "CONCLUIDO":
+      return "Concluído";
+    case "CANCELADO":
+      return "Cancelado";
     default:
       return status;
   }
 }
 
 function getAvatarColor(index: number): string {
-  const colors = ['mint', 'peach', 'lavender', 'blue'];
+  const colors = ["mint", "peach", "lavender", "blue"];
   return colors[index % colors.length];
 }
 
@@ -298,7 +284,7 @@ function extractArray<T>(response: unknown): T[] {
     return response as T[];
   }
 
-  if (response && typeof response === 'object') {
+  if (response && typeof response === "object") {
     const data = response as Record<string, unknown>;
 
     if (Array.isArray(data.content)) {
@@ -327,10 +313,10 @@ function extractArray<T>(response: unknown): T[] {
 
 async function fetchApi<T>(endpoint: string): Promise<T> {
   const response = await fetch(`${API_BASE}${endpoint}`, {
-    method: 'GET',
-    credentials: 'include',
+    method: "GET",
+    credentials: "include",
     headers: {
-      Accept: 'application/json',
+      Accept: "application/json",
     },
   });
 
@@ -364,18 +350,18 @@ export default function Dashboard() {
     setLoading(true);
 
     const results = await Promise.allSettled([
-      fetchApi<unknown>('/pacientes?ativo=true'),
+      fetchApi<unknown>("/pacientes?ativo=true"),
 
       fetchApi<unknown>(
-        `/agendamentos?inicio=${todayString}&fim=${todayString}`
+        `/agendamentos?inicio=${todayString}&fim=${todayString}`,
       ),
 
       fetchApi<unknown>(
-        `/atendimentos/data?dataInicio=${weekStart}&dataFim=${weekEnd}`
+        `/atendimentos/data?dataInicio=${weekStart}&dataFim=${weekEnd}`,
       ),
 
       fetchApi<ResumoFinanceiro>(
-        `/financeiro/resumo?inicio=${monthStart}&fim=${monthEnd}`
+        `/financeiro/resumo?inicio=${monthStart}&fim=${monthEnd}`,
       ),
     ]);
 
@@ -386,21 +372,21 @@ export default function Dashboard() {
       financeResult,
     ] = results;
 
-    if (patientsResult.status === 'fulfilled') {
+    if (patientsResult.status === "fulfilled") {
       const patients = extractArray<PacienteApi>(patientsResult.value);
       setActivePatients(patients.length);
     } else {
-      console.error('Erro ao carregar pacientes:', patientsResult.reason);
+      console.error("Erro ao carregar pacientes:", patientsResult.reason);
       setActivePatients(0);
     }
 
-    if (appointmentsResult.status === 'fulfilled') {
+    if (appointmentsResult.status === "fulfilled") {
       const apiAppointments = extractArray<AgendamentoApi>(
-        appointmentsResult.value
+        appointmentsResult.value,
       );
 
       const mappedAppointments: Appointment[] = apiAppointments
-        .filter((item) => item.statusAgendamento !== 'CANCELADO')
+        .filter((item) => item.statusAgendamento !== "CANCELADO")
         .map((item, index) => ({
           id: item.id,
           pacienteId: item.pacienteId,
@@ -416,34 +402,29 @@ export default function Dashboard() {
       setAppointments(mappedAppointments);
     } else {
       console.error(
-        'Erro ao carregar agendamentos:',
-        appointmentsResult.reason
+        "Erro ao carregar agendamentos:",
+        appointmentsResult.reason,
       );
       setAppointments([]);
     }
 
-    if (attendancesResult.status === 'fulfilled') {
+    if (attendancesResult.status === "fulfilled") {
       const apiAttendances = extractArray<AtendimentoApi>(
-        attendancesResult.value
+        attendancesResult.value,
       );
 
       setAttendances(apiAttendances);
     } else {
-      console.error(
-        'Erro ao carregar atendimentos:',
-        attendancesResult.reason
-      );
+      console.error("Erro ao carregar atendimentos:", attendancesResult.reason);
       setAttendances([]);
     }
 
-    if (financeResult.status === 'fulfilled') {
-      setMonthlyRevenue(
-        Number(financeResult.value.totalRecebido ?? 0)
-      );
+    if (financeResult.status === "fulfilled") {
+      setMonthlyRevenue(Number(financeResult.value.totalRecebido ?? 0));
     } else {
       console.error(
-        'Erro ao carregar resumo financeiro:',
-        financeResult.reason
+        "Erro ao carregar resumo financeiro:",
+        financeResult.reason,
       );
       setMonthlyRevenue(0);
     }
@@ -457,19 +438,19 @@ export default function Dashboard() {
 
   const todayAppointments = useMemo(() => {
     return appointments.filter(
-      (appointment) => appointment.date === todayString
+      (appointment) => appointment.date === todayString,
     );
   }, [appointments, todayString]);
 
   const completedAttendances = useMemo(() => {
     return attendances.filter(
-      (attendance) => attendance.statusAtendimento === 'ATENDIDO'
+      (attendance) => attendance.statusAtendimento === "ATENDIDO",
     );
   }, [attendances]);
 
   const weekDays = useMemo<DaySummary[]>(() => {
     const days: DaySummary[] = [];
-    const labels = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
+    const labels = ["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"];
 
     for (let index = 0; index < 7; index++) {
       const date = new Date(monday);
@@ -478,7 +459,7 @@ export default function Dashboard() {
       const dateString = formatDateLocal(date);
 
       const count = completedAttendances.filter(
-        (attendance) => attendance.data === dateString
+        (attendance) => attendance.data === dateString,
       ).length;
 
       days.push({
@@ -491,23 +472,18 @@ export default function Dashboard() {
     return days;
   }, [completedAttendances, monday]);
 
-  const maxChartValue = Math.max(
-    1,
-    ...weekDays.map((day) => day.value)
-  );
+  const maxChartValue = Math.max(1, ...weekDays.map((day) => day.value));
 
   const chartDays = weekDays.map((day) => ({
     ...day,
     height:
-      day.value === 0
-        ? 0
-        : Math.max(8, (day.value / maxChartValue) * 100),
+      day.value === 0 ? 0 : Math.max(8, (day.value / maxChartValue) * 100),
   }));
 
   const upcomingAppointments = useMemo(() => {
-    const currentTime = `${String(today.getHours()).padStart(2, '0')}:${String(
-      today.getMinutes()
-    ).padStart(2, '0')}`;
+    const currentTime = `${String(today.getHours()).padStart(2, "0")}:${String(
+      today.getMinutes(),
+    ).padStart(2, "0")}`;
 
     return todayAppointments
       .filter((appointment) => appointment.time >= currentTime)
@@ -531,394 +507,320 @@ export default function Dashboard() {
     }));
   }, [upcomingAppointments, todayAppointments]);
 
-  const currentDayLabel = today.toLocaleDateString('pt-BR', {
-    weekday: 'long',
-    day: 'numeric',
-    month: 'long',
+  const currentDayLabel = today.toLocaleDateString("pt-BR", {
+    weekday: "long",
+    day: "numeric",
+    month: "long",
   });
 
-  const monthLabel = today.toLocaleDateString('pt-BR', {
-    month: 'long',
+  const monthLabel = today.toLocaleDateString("pt-BR", {
+    month: "long",
   });
 
   return (
-    <div className="dashboard-shell">
-      <aside className="dashboard-sidebar">
-        <NavLink
-          to="/dashboard"
-          className="dashboard-brand"
-          aria-label="VittaFisio - página inicial"
-        >
-          <span className="dashboard-brand-mark">
-            <Icon name="activity" size={24} />
-          </span>
-          <span>
-            Vitta<span>Fisio</span>
-          </span>
-        </NavLink>
+    <ModuleLayout
+      title="Visão Geral"
+      subtitle="Acompanhe os indicadores e a movimentação da sua clínica."
+      eyebrow="DASHBOARD"
+    >
+      <div className="dashboard-content">
+        <section className="dashboard-heading">
+          <div>
+            <p className="dashboard-eyebrow">{currentDayLabel.toUpperCase()}</p>
 
-        <div className="sidebar-caption">MENU PRINCIPAL</div>
+            <h1>Bom dia, Fisioterapeuta</h1>
 
-        <nav className="dashboard-nav" aria-label="Navegação principal">
-          {navigation.map((item) => (
-            <NavLink
-              key={item.to}
-              to={item.to}
-              className={({ isActive }) =>
-                `dashboard-nav-link${isActive ? ' active' : ''}`
-              }
-            >
-              <Icon name={item.icon} size={19} />
-              <span>{item.label}</span>
-
-              {item.label === 'Agenda' && (
-                <span className="nav-count">
-                  {todayAppointments.length}
-                </span>
-              )}
-            </NavLink>
-          ))}
-        </nav>
-
-                <div className="sidebar-help">
-          <div className="help-icon">
-            <Icon name="activity" size={21} />
+            <p className="heading-description">
+              Aqui está o resumo da sua clínica para hoje.
+            </p>
           </div>
 
-          <strong>Cuidar é transformar vidas.</strong>
+          <NavLink to="/agenda" className="primary-action">
+            <Icon name="plus" size={18} />
+            Novo agendamento
+          </NavLink>
+        </section>
 
-          <p>
-            Cada evolução começa com atenção, dedicação e cuidado.
-          </p>
-
-          <span className="sidebar-help-decoration">
-            VittaFisio · Cuidado humanizado
-          </span>
-        </div>
-
-       
-      </aside>
-
-      <main className="dashboard-main">
-        {/* Cabeçalho simplificado: somente o caminho da página */}
-        <header className="dashboard-topbar">
-          <div className="breadcrumb">
-            <span>VittaFisio</span>
-            <span className="breadcrumb-slash">/</span>
-            <strong>Visão geral</strong>
-          </div>
-        </header>
-
-        <div className="dashboard-content">
-          <section className="dashboard-heading">
-            <div>
-              <p className="dashboard-eyebrow">
-                {currentDayLabel.toUpperCase()}
-              </p>
-
-              <h1>Bom dia, Fisioterapeuta</h1>
-
-              <p className="heading-description">
-                Aqui está o resumo da sua clínica para hoje.
-              </p>
+        <section className="metrics-grid" aria-label="Resumo da clínica">
+          <article className="metric-card">
+            <div className="metric-top">
+              <span className="metric-icon green">
+                <Icon name="users" size={20} />
+              </span>
             </div>
 
-            <NavLink to="/agenda" className="primary-action">
-              <Icon name="plus" size={18} />
-              Novo agendamento
-            </NavLink>
-          </section>
+            <p className="metric-label">Pacientes ativos</p>
 
-          <section className="metrics-grid" aria-label="Resumo da clínica">
-            <article className="metric-card">
-              <div className="metric-top">
-                <span className="metric-icon green">
-                  <Icon name="users" size={20} />
-                </span>
+            <div className="metric-value">
+              {loading ? "..." : activePatients}
+            </div>
+
+            <p className="metric-foot">Em acompanhamento</p>
+          </article>
+
+          <article className="metric-card">
+            <div className="metric-top">
+              <span className="metric-icon peach">
+                <Icon name="calendar" size={20} />
+              </span>
+
+              <span className="metric-tag">Hoje</span>
+            </div>
+
+            <p className="metric-label">Consultas agendadas</p>
+
+            <div className="metric-value">
+              {loading
+                ? "..."
+                : String(todayAppointments.length).padStart(2, "0")}
+            </div>
+
+            <p className="metric-foot">Compromissos não cancelados</p>
+          </article>
+
+          <article className="metric-card">
+            <div className="metric-top">
+              <span className="metric-icon lavender">
+                <Icon name="activity" size={20} />
+              </span>
+            </div>
+
+            <p className="metric-label">Sessões realizadas</p>
+
+            <div className="metric-value">
+              {loading ? "..." : completedAttendances.length}
+            </div>
+
+            <p className="metric-foot">Nesta semana</p>
+          </article>
+
+          <article className="metric-card">
+            <div className="metric-top">
+              <span className="metric-icon blue">
+                <Icon name="wallet" size={20} />
+              </span>
+
+              <span className="metric-tag">{monthLabel}</span>
+            </div>
+
+            <p className="metric-label">Receita do mês</p>
+
+            <div className="metric-value">
+              {loading ? "..." : formatCurrency(monthlyRevenue)}
+            </div>
+
+            <p className="metric-foot">Valores efetivamente recebidos</p>
+          </article>
+        </section>
+
+        <section className="dashboard-panels">
+          <article className="panel appointments-panel">
+            <div className="panel-heading">
+              <div>
+                <h2>Agenda de hoje</h2>
+                <p>Seus próximos atendimentos</p>
               </div>
 
-              <p className="metric-label">Pacientes ativos</p>
-
-              <div className="metric-value">
-                {loading ? '...' : activePatients}
-              </div>
-
-              <p className="metric-foot">Em acompanhamento</p>
-            </article>
-
-            <article className="metric-card">
-              <div className="metric-top">
-                <span className="metric-icon peach">
-                  <Icon name="calendar" size={20} />
-                </span>
-
-                <span className="metric-tag">Hoje</span>
-              </div>
-
-              <p className="metric-label">Consultas agendadas</p>
-
-              <div className="metric-value">
-                {loading
-                  ? '...'
-                  : String(todayAppointments.length).padStart(2, '0')}
-              </div>
-
-              <p className="metric-foot">
-                Compromissos não cancelados
-              </p>
-            </article>
-
-            <article className="metric-card">
-              <div className="metric-top">
-                <span className="metric-icon lavender">
-                  <Icon name="activity" size={20} />
-                </span>
-              </div>
-
-              <p className="metric-label">Sessões realizadas</p>
-
-              <div className="metric-value">
-                {loading ? '...' : completedAttendances.length}
-              </div>
-
-              <p className="metric-foot">Nesta semana</p>
-            </article>
-
-            <article className="metric-card">
-              <div className="metric-top">
-                <span className="metric-icon blue">
-                  <Icon name="wallet" size={20} />
-                </span>
-
-                <span className="metric-tag">{monthLabel}</span>
-              </div>
-
-              <p className="metric-label">Receita do mês</p>
-
-              <div className="metric-value">
-                {loading ? '...' : formatCurrency(monthlyRevenue)}
-              </div>
-
-              <p className="metric-foot">
-                Valores efetivamente recebidos
-              </p>
-            </article>
-          </section>
-
-          <section className="dashboard-panels">
-            <article className="panel appointments-panel">
-              <div className="panel-heading">
-                <div>
-                  <h2>Agenda de hoje</h2>
-                  <p>Seus próximos atendimentos</p>
-                </div>
-
-                <NavLink to="/agenda" className="subtle-link">
-                  Ver agenda <Icon name="arrow" size={15} />
-                </NavLink>
-              </div>
-
-              <div className="appointment-list">
-                {todayAppointments.length === 0 ? (
-                  <p className="dashboard-empty">
-                    {loading
-                      ? 'Carregando agendamentos...'
-                      : 'Nenhum agendamento para hoje.'}
-                  </p>
-                ) : (
-                  todayAppointments.map((appointment) => (
-                    <div
-                      className="appointment-row"
-                      key={appointment.id}
-                    >
-                      <div className="appointment-time">
-                        <Icon name="clock" size={15} />
-                        <span>{appointment.time}</span>
-                      </div>
-
-                      <div className={`patient-avatar ${appointment.color}`}>
-                        {initials(appointment.name)}
-                      </div>
-
-                      <div className="appointment-info">
-                        <strong>{appointment.name}</strong>
-                        <span>{appointment.detail}</span>
-                      </div>
-
-                      <span
-                        className={`appointment-status ${
-                          appointment.status === 'PENDENTE' ? 'next' : ''
-                        }`}
-                      >
-                        {formatAppointmentStatus(appointment.status)}
-                      </span>
-
-                      <button
-                        type="button"
-                        className="icon-button row-more"
-                        aria-label={`Mais opções para ${appointment.name}`}
-                      >
-                        <Icon name="more" size={18} />
-                      </button>
-                    </div>
-                  ))
-                )}
-              </div>
-
-              <NavLink to="/agenda" className="panel-bottom-link">
-                Acessar agenda completa <Icon name="arrow" size={16} />
+              <NavLink to="/agenda" className="subtle-link">
+                Ver agenda <Icon name="arrow" size={15} />
               </NavLink>
-            </article>
+            </div>
 
-            <article className="panel week-panel">
-              <div className="panel-heading">
-                <div>
-                  <h2>Sua semana</h2>
-                  <p>Visão rápida dos atendimentos</p>
-                </div>
-
-                <button
-                  type="button"
-                  className="icon-button"
-                  aria-label="Atualizar dados"
-                  onClick={loadDashboard}
-                >
-                  <Icon name="more" />
-                </button>
-              </div>
-
-              <div className="week-summary">
-                <div>
-                  <span className="week-summary-label">
-                    Atendimentos realizados
-                  </span>
-
-                  <strong>
-                    {loading ? '...' : completedAttendances.length}
-                  </strong>
-                </div>
-
-                <div className="week-summary-note">
-                  <span className="summary-dot" />
-                  Semana atual
-                </div>
-              </div>
-
-              <div
-                className="week-chart"
-                aria-label="Atendimentos realizados por dia da semana"
-              >
-                {chartDays.map((day) => (
-                  <div className="chart-column" key={day.date}>
-                    <div className="chart-track">
-                      <div
-                        className={`chart-bar ${
-                          day.date === todayString ? 'highlight' : ''
-                        }`}
-                        style={{ height: `${day.height}%` }}
-                      />
+            <div className="appointment-list">
+              {todayAppointments.length === 0 ? (
+                <p className="dashboard-empty">
+                  {loading
+                    ? "Carregando agendamentos..."
+                    : "Nenhum agendamento para hoje."}
+                </p>
+              ) : (
+                todayAppointments.map((appointment) => (
+                  <div className="appointment-row" key={appointment.id}>
+                    <div className="appointment-time">
+                      <Icon name="clock" size={15} />
+                      <span>{appointment.time}</span>
                     </div>
 
-                    <span>{day.day}</span>
+                    <div className={`patient-avatar ${appointment.color}`}>
+                      {initials(appointment.name)}
+                    </div>
+
+                    <div className="appointment-info">
+                      <strong>{appointment.name}</strong>
+                      <span>{appointment.detail}</span>
+                    </div>
+
+                    <span
+                      className={`appointment-status ${
+                        appointment.status === "PENDENTE" ? "next" : ""
+                      }`}
+                    >
+                      {formatAppointmentStatus(appointment.status)}
+                    </span>
+
+                    <button
+                      type="button"
+                      className="icon-button row-more"
+                      aria-label={`Mais opções para ${appointment.name}`}
+                    >
+                      <Icon name="more" size={18} />
+                    </button>
                   </div>
-                ))}
+                ))
+              )}
+            </div>
+
+            <NavLink to="/agenda" className="panel-bottom-link">
+              Acessar agenda completa <Icon name="arrow" size={16} />
+            </NavLink>
+          </article>
+
+          <article className="panel week-panel">
+            <div className="panel-heading">
+              <div>
+                <h2>Sua semana</h2>
+                <p>Visão rápida dos atendimentos</p>
               </div>
 
-              <div className="week-footer">
-                <span>
-                  <span className="legend-dot" />
+              <button
+                type="button"
+                className="icon-button"
+                aria-label="Atualizar dados"
+                onClick={loadDashboard}
+              >
+                <Icon name="more" />
+              </button>
+            </div>
+
+            <div className="week-summary">
+              <div>
+                <span className="week-summary-label">
                   Atendimentos realizados
                 </span>
 
-                <span className="week-footer-value">
-                  <Icon name="activity" size={14} />
-                  Dados da semana
-                </span>
-              </div>
-            </article>
-          </section>
-
-          <section className="panel recent-panel">
-            <div className="panel-heading">
-              <div>
-                <h2>Próximos pacientes</h2>
-                <p>Acompanhe quem você atenderá hoje</p>
+                <strong>{loading ? "..." : completedAttendances.length}</strong>
               </div>
 
-              <NavLink to="/paciente" className="subtle-link">
-                Ver pacientes <Icon name="arrow" size={15} />
-              </NavLink>
+              <div className="week-summary-note">
+                <span className="summary-dot" />
+                Semana atual
+              </div>
             </div>
 
-            <div className="patients-table-wrap">
-              <table className="patients-table">
-                <thead>
-                  <tr>
-                    <th>Paciente</th>
-                    <th>Tratamento</th>
-                    <th>Data e horário</th>
-                    <th>Status</th>
-                    <th aria-label="Ações" />
-                  </tr>
-                </thead>
+            <div
+              className="week-chart"
+              aria-label="Atendimentos realizados por dia da semana"
+            >
+              {chartDays.map((day) => (
+                <div className="chart-column" key={day.date}>
+                  <div className="chart-track">
+                    <div
+                      className={`chart-bar ${
+                        day.date === todayString ? "highlight" : ""
+                      }`}
+                      style={{ height: `${day.height}%` }}
+                    />
+                  </div>
 
-                <tbody>
-                  {patientRows.length === 0 ? (
-                    <tr>
-                      <td colSpan={5}>
-                        {loading
-                          ? 'Carregando pacientes...'
-                          : 'Não há próximos pacientes para hoje.'}
+                  <span>{day.day}</span>
+                </div>
+              ))}
+            </div>
+
+            <div className="week-footer">
+              <span>
+                <span className="legend-dot" />
+                Atendimentos realizados
+              </span>
+
+              <span className="week-footer-value">
+                <Icon name="activity" size={14} />
+                Dados da semana
+              </span>
+            </div>
+          </article>
+        </section>
+
+        <section className="panel recent-panel">
+          <div className="panel-heading">
+            <div>
+              <h2>Próximos pacientes</h2>
+              <p>Acompanhe quem você atenderá hoje</p>
+            </div>
+
+            <NavLink to="/paciente" className="subtle-link">
+              Ver pacientes <Icon name="arrow" size={15} />
+            </NavLink>
+          </div>
+
+          <div className="patients-table-wrap">
+            <table className="patients-table">
+              <thead>
+                <tr>
+                  <th>Paciente</th>
+                  <th>Tratamento</th>
+                  <th>Data e horário</th>
+                  <th>Status</th>
+                  <th aria-label="Ações" />
+                </tr>
+              </thead>
+
+              <tbody>
+                {patientRows.length === 0 ? (
+                  <tr>
+                    <td colSpan={5}>
+                      {loading
+                        ? "Carregando pacientes..."
+                        : "Não há próximos pacientes para hoje."}
+                    </td>
+                  </tr>
+                ) : (
+                  patientRows.map((patient) => (
+                    <tr key={patient.id}>
+                      <td>
+                        <div className="table-patient">
+                          <div className={`patient-avatar ${patient.color}`}>
+                            {patient.initials}
+                          </div>
+
+                          <strong>{patient.name}</strong>
+                        </div>
+                      </td>
+
+                      <td>{patient.treatment}</td>
+
+                      <td>{patient.date}</td>
+
+                      <td>
+                        <span className="table-status">
+                          <span />
+                          {formatAppointmentStatus(patient.status)}
+                        </span>
+                      </td>
+
+                      <td>
+                        <button
+                          type="button"
+                          className="icon-button row-more"
+                          aria-label={`Mais opções para ${patient.name}`}
+                        >
+                          <Icon name="more" size={18} />
+                        </button>
                       </td>
                     </tr>
-                  ) : (
-                    patientRows.map((patient) => (
-                      <tr key={patient.id}>
-                        <td>
-                          <div className="table-patient">
-                            <div className={`patient-avatar ${patient.color}`}>
-                              {patient.initials}
-                            </div>
+                  ))
+                )}
+              </tbody>
+            </table>
+          </div>
+        </section>
 
-                            <strong>{patient.name}</strong>
-                          </div>
-                        </td>
-
-                        <td>{patient.treatment}</td>
-
-                        <td>{patient.date}</td>
-
-                        <td>
-                          <span className="table-status">
-                            <span />
-                            {formatAppointmentStatus(patient.status)}
-                          </span>
-                        </td>
-
-                        <td>
-                          <button
-                            type="button"
-                            className="icon-button row-more"
-                            aria-label={`Mais opções para ${patient.name}`}
-                          >
-                            <Icon name="more" size={18} />
-                          </button>
-                        </td>
-                      </tr>
-                    ))
-                  )}
-                </tbody>
-              </table>
-            </div>
-          </section>
-
-          <p className="dashboard-disclaimer">
-            {loading
-              ? 'Carregando informações da clínica...'
-              : 'Indicadores atualizados com os dados da aplicação.'}
-          </p>
-        </div>
-      </main>
-    </div>
+        <p className="dashboard-disclaimer">
+          {loading
+            ? "Carregando informações da clínica..."
+            : "Indicadores atualizados com os dados da aplicação."}
+        </p>
+      </div>
+    </ModuleLayout>
   );
 }
